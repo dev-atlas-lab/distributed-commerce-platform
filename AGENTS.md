@@ -41,7 +41,8 @@ All core specifications are maintained in the repository root and [`docs/`](docs
 - [`docs/performance/PERFORMANCE_STRATEGY.md`](docs/performance/PERFORMANCE_STRATEGY.md) — Workload models, metric taxonomy, `k6` test suite, JVM/.NET/DB/Kafka/Redis profiling, and benchmark methodology.
 - [`docs/architecture/TEST_STRATEGY.md`](docs/architecture/TEST_STRATEGY.md) — Testing pyramid, contract testing, concurrency verification, E2E, and chaos testing.
 - [`docs/error-contracts/error-codes.json`](docs/error-contracts/error-codes.json) — Canonical cross-language `ErrorCode` contract synced across Java, .NET, Python, and TypeScript.
-- [`docs/standards/API_CONVENTIONS.md`](docs/standards/API_CONVENTIONS.md), [`DATABASE_CONVENTIONS.md`](docs/standards/DATABASE_CONVENTIONS.md), [`EXCEPTION_HANDLING_CONVENTIONS.md`](docs/standards/EXCEPTION_HANDLING_CONVENTIONS.md), [`UI_UX_DESIGN_SYSTEM_RULES.md`](docs/standards/UI_UX_DESIGN_SYSTEM_RULES.md) — Cross-service engineering standards.
+- [`docs/standards/API_CONVENTIONS.md`](docs/standards/API_CONVENTIONS.md), [`DATABASE_CONVENTIONS.md`](docs/standards/DATABASE_CONVENTIONS.md), [`EXCEPTION_HANDLING_CONVENTIONS.md`](docs/standards/EXCEPTION_HANDLING_CONVENTIONS.md), [`UI_UX_DESIGN_SYSTEM_RULES.md`](docs/standards/UI_UX_DESIGN_SYSTEM_RULES.md), [`GIT_AND_PR_CONVENTIONS.md`](docs/standards/GIT_AND_PR_CONVENTIONS.md) — Cross-service engineering & Git/PR standards.
+- [`.github/pull_request_template.md`](.github/pull_request_template.md) — Canonical GitHub Pull Request template.
 - [`docs/adr/`](docs/adr/) — Architecture Decision Records (`ADR-0001` through `ADR-0014`).
 
 ## 4. Workspace Agent Customizations
