@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure .NET 10 Core: zero ASP.NET, EF Core, Redis, Kafka, or gRPC dependencies (safe for Domain layers). -->
+</Project>

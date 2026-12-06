@@ -7,8 +7,14 @@
   <Folder Name="/src/" />
   <Folder Name="/src/building-blocks/" />
   <Folder Name="/src/building-blocks/dotnet/">
+    <Project Path="src/building-blocks/dotnet/Commerce.BuildingBlocks.Caching/Commerce.BuildingBlocks.Caching.csproj" />
+    <Project Path="src/building-blocks/dotnet/Commerce.BuildingBlocks.Core/Commerce.BuildingBlocks.Core.csproj" />
+    <Project Path="src/building-blocks/dotnet/Commerce.BuildingBlocks.Grpc/Commerce.BuildingBlocks.Grpc.csproj" />
+    <Project Path="src/building-blocks/dotnet/Commerce.BuildingBlocks.Messaging/Commerce.BuildingBlocks.Messaging.csproj" />
+    <Project Path="src/building-blocks/dotnet/Commerce.BuildingBlocks.Observability/Commerce.BuildingBlocks.Observability.csproj" />
+    <Project Path="src/building-blocks/dotnet/Commerce.BuildingBlocks.Security/Commerce.BuildingBlocks.Security.csproj" />
     <Project Path="src/building-blocks/dotnet/Commerce.BuildingBlocks.Tests/Commerce.BuildingBlocks.Tests.csproj" />
-    <Project Path="src/building-blocks/dotnet/Commerce.BuildingBlocks/Commerce.BuildingBlocks.csproj" />
+    <Project Path="src/building-blocks/dotnet/Commerce.BuildingBlocks.Web/Commerce.BuildingBlocks.Web.csproj" />
   </Folder>
   <Folder Name="/src/gateways/" />
   <Folder Name="/src/gateways/api-gateway/">

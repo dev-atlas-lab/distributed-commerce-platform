@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package commerce.inventory.v1;
+
+option java_multiple_files = true;
+option java_package = "com.devatlas.commerce.contracts.inventory.v1";
+option csharp_namespace = "Commerce.Contracts.Inventory.V1";
+
+// Internal read-only stock availability check (ADR-0013).
+// Authoritative reservations still happen via conditional atomic SQL & Saga events (ADR-0004, ADR-0005).
+service InventoryQueryService {
+  rpc CheckStockAvailability(CheckStockAvailabilityRequest) returns (CheckStockAvailabilityResponse);
+}
+
+message StockCheckItem {
+  string sku_id = 1;
+  int32 requested_quantity = 2;
+}
+
+message CheckStockAvailabilityRequest {
+  repeated StockCheckItem items = 1;
+}
+
+message StockAvailability {
+  string sku_id = 1;
+  int32 available_quantity = 2;
+  bool sufficient = 3;
+}
+
+message CheckStockAvailabilityResponse {
+  repeated StockAvailability results = 1;
+}

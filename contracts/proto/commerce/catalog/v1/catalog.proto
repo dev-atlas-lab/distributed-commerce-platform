@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package commerce.catalog.v1;
+
+import "commerce/common/v1/common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.devatlas.commerce.contracts.catalog.v1";
+option csharp_namespace = "Commerce.Contracts.Catalog.V1";
+
+// Internal read-only snapshot API consumed by order-service during checkout initialization (ADR-0013).
+service CatalogQueryService {
+  rpc GetSkuSnapshots(GetSkuSnapshotsRequest) returns (GetSkuSnapshotsResponse);
+}
+
+message GetSkuSnapshotsRequest {
+  repeated string sku_ids = 1;
+}
+
+message SkuSnapshot {
+  string sku_id = 1;
+  string product_id = 2;
+  string sku_code = 3;
+  string title = 4;
+  commerce.common.v1.Money unit_price = 5;
+  bool active = 6;
+  int64 catalog_version = 7;
+}
+
+message GetSkuSnapshotsResponse {
+  repeated SkuSnapshot snapshots = 1;
+}

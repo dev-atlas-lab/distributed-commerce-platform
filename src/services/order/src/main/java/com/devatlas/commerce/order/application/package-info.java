@@ -1,5 +1,5 @@
 /**
- * Application layer for Order Service (use-case command/query handlers, Saga orchestration ports).
+ * CQRS Application layer for Order Service organized into {@code commands}, {@code queries}, and {@code ports}.
  *
  * <p>Depends only on {@code domain}. Must not depend on {@code api} or {@code infrastructure}.
  */

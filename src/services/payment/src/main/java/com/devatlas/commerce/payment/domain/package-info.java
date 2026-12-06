@@ -1,5 +1,5 @@
 /**
- * Pure Domain layer for Payment Service (PaymentAttempt & Refund state machines, transition validation, repository ports).
+ * Pure Domain layer for Payment Service (payment attempt entity, CH-02 transition rules, refund invariants).
  *
  * <p>Must have ZERO dependencies on Spring, JPA/JDBC, Kafka, Redis, or outer layers ({@code api},
  * {@code application}, {@code infrastructure}).

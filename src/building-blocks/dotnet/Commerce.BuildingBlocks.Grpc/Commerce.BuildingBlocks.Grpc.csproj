@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Grpc.Core.Api" Version="2.67.0" />
+    <ProjectReference Include="../Commerce.BuildingBlocks.Core/Commerce.BuildingBlocks.Core.csproj" />
+  </ItemGroup>
+</Project>

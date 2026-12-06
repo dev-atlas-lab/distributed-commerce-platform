@@ -18,6 +18,7 @@ JAVA_OUTPUT = (
     / "src"
     / "building-blocks"
     / "java"
+    / "commerce-common-core"
     / "src"
     / "main"
     / "java"
@@ -34,7 +35,7 @@ DOTNET_OUTPUT = (
     / "src"
     / "building-blocks"
     / "dotnet"
-    / "Commerce.BuildingBlocks"
+    / "Commerce.BuildingBlocks.Core"
     / "Exceptions"
     / "ErrorCode.cs"
 )

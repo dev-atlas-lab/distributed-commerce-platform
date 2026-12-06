@@ -1,0 +1,11 @@
+{
+  "name": "dcp-engineering-team",
+  "displayName": "DCP Engineering Team",
+  "version": "1.0.0",
+  "description": "Dedicated adversarial code reviewer and QA/performance testing subagents for the Distributed Commerce & Flash Sale Platform.",
+  "suggestedPrompts": [
+    "Review my latest backend changes against CH-01..CH-07 and Clean Architecture rules",
+    "Design and verify k6 Flash Sale concurrency and load tests",
+    "Run full polyglot foundation and architecture boundary verification"
+  ]
+}

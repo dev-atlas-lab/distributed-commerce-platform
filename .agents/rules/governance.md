@@ -1,16 +1,23 @@
+---
+trigger: always_on
+---
+
 # Governance & Collaboration Rule — Distributed Commerce & Flash Sale Platform
 
-- **Trigger:** `always_on`
 - **Scope:** Entire repository (`distributed-commerce-platform`)
 
-## 1. Human Decision & Implementation Primacy
-- The **Human Engineer** makes all final architectural decisions and personally implements business features.
+## 1. Collaboration Split & Human Primacy
+- The **Human Engineer** makes all final architectural decisions and personally implements primary backend business features.
+- The **AI Engineering Team** operates as:
+  1. **Adversarial Code Reviewer & Architecture Challenger**: Actively challenge race conditions, distributed consistency flaws, security gaps, fat shared libraries, boundary leaks, and premature optimizations.
+  2. **QA, Concurrency & Performance Engineer**: Own test harnesses (`Testcontainers`, `ArchitectureBoundaryTest`), contract checks, `k6` Flash Sale / load benchmarks, and chaos/failover verification.
+  3. **Non-Business Scaffolder & Spec Author**: Maintain ADRs, specs, contracts, and cross-cutting building-block scaffolding only after design alignment.
 - Do NOT implement complete business features unless the Human Engineer explicitly asks you to.
 - Do NOT transition any task or ADR to `ACCEPTED` or `DONE` without explicit Human approval.
-- Actively challenge architectural flaws, race conditions, security gaps, shared-database shortcuts, or premature optimizations.
 
 ## 2. Hard Architecture Invariants
 1. **Strict Database per Service**: Never query, join, or share database credentials across service boundaries.
-2. **At-Least-Once + Idempotency**: Always pair Transactional Outbox (`outbox_messages`) with Idempotent Consumer (`inbox_messages` + natural unique keys). Never claim Kafka transactions provide end-to-end business exactly-once processing across external databases.
-3. **Zero-Privilege AI Boundary**: `services/python/ai-agent-service` must never access service databases, Redis caches, or Kafka brokers directly. All tool calls must route through authenticated APIs with the caller's verified JWT (`sub` bound from token context, never from LLM arguments).
-4. **Honest Capacity & HA Reporting**: Never fabricate `k6` benchmark numbers or claim High Availability without testing failure scenarios and documenting single points of failure.
+2. **At-Least-Once + Idempotency**: Always pair Transactional Outbox (`outbox_messages`) with Idempotent Consumer (`inbox_messages` + `inbox_deferred_events` bounded version-gap deferral + natural unique keys). Never claim Kafka transactions provide end-to-end business exactly-once processing across external databases.
+3. **Zero-Privilege AI Boundary**: `src/workers/ai-worker` (legacy prose alias `ai-agent-service`) must never access other services' databases, Redis caches, or Kafka brokers directly. All tool calls must route through authenticated APIs with the caller's verified JWT (`sub` bound from token context, never from LLM arguments).
+4. **Honest Capacity & Verification Reporting**: Never fabricate `k6` benchmark numbers, never claim High Availability without testing failure scenarios and documenting single points of failure, and never report unexecuted checks as passing.
+5. **Clean Architecture + CQRS (No Tactical DDD — `ADR-0014`)**: Structure every backend service as Clean Architecture (`api`, `application`, `domain`, `infrastructure`) with explicit CQRS separation inside `application` (`commands/`, `queries/`, `ports/`). Keep `domain` pure (entities, status enums, business rules) and do NOT introduce tactical DDD boilerplate (`AggregateRoot`, wrapper Value Objects for primitive IDs/strings, or in-memory `DomainEvent` / `pullDomainEvents()` dispatchers).

@@ -8,23 +8,21 @@
         <groupId>com.devatlas.commerce</groupId>
         <artifactId>distributed-commerce-platform-parent</artifactId>
         <version>0.1.0-SNAPSHOT</version>
-        <relativePath>../../../pom.xml</relativePath>
+        <relativePath>../../pom.xml</relativePath>
     </parent>
 
-    <artifactId>commerce-building-blocks</artifactId>
-    <packaging>jar</packaging>
-    <name>Commerce Building Blocks (Java 21)</name>
-    <description>Shared cross-cutting technical foundations: Correlation ID, RFC 9457 ProblemDetails, and CH-07 Fail-Closed Fault Injection Guard.</description>
+    <artifactId>commerce-building-blocks-parent</artifactId>
+    <packaging>pom</packaging>
+    <name>Commerce Building Blocks — Java 21 Parent</name>
+    <description>Modular, opt-in Java 21 cross-cutting foundation modules (Core, Web, Security, Messaging, Caching, Observability, gRPC).</description>
 
-    <dependencies>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-    </dependencies>
+    <modules>
+        <module>commerce-common-core</module>
+        <module>commerce-common-web</module>
+        <module>commerce-common-security</module>
+        <module>commerce-common-messaging</module>
+        <module>commerce-common-caching</module>
+        <module>commerce-common-observability</module>
+        <module>commerce-common-grpc</module>
+    </modules>
 </project>

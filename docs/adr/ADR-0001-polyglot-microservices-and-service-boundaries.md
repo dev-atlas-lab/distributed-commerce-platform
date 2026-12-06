@@ -4,6 +4,8 @@
 - **Date:** 2026-11-10
 - **Deciders:** Human Architect, Solution Architect Agent
 
+> **Amendment (`ADR-0014`, 2026-12-06):** Service boundaries (`9` deployable services) remain unchanged, while the internal code style across all services is standardized to **Clean Architecture + CQRS without tactical DDD** (see [`ADR-0014`](ADR-0014-clean-architecture-and-cqrs-without-tactical-ddd.md)).
+
 ## 1. Context & Problem
 We need to design a distributed commerce & flash sale platform that teaches production-grade microservices across **Java 21 (`Spring Boot 3.x`)**, **.NET 10 (`ASP.NET Core`)**, **Python 3.12+ (`FastAPI`)**, and **React (`TypeScript`)**, without creating either an unmaintainable nano-service explosion or a rigid one-size-fits-all internal code structure.
 

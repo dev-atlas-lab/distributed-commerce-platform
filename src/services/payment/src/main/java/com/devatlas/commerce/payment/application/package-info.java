@@ -1,5 +1,5 @@
 /**
- * Application layer for Payment Service (payment command/webhook handlers, provider ports).
+ * CQRS Application layer for Payment Service organized into {@code commands}, {@code queries}, and {@code ports}.
  *
  * <p>Depends only on {@code domain}. Must not depend on {@code api} or {@code infrastructure}.
  */

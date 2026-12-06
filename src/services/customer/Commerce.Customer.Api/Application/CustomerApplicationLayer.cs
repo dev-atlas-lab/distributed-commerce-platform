@@ -1,7 +1,7 @@
 namespace Commerce.Customer.Application;
 
 /// <summary>
-/// Application layer for Customer &amp; Identity Service (use-case handlers, OIDC/profile/cart ports).
+/// CQRS Application layer for Customer &amp; Identity Service organized into Commands, Queries, and Ports.
 /// Must depend only on <c>Commerce.Customer.Domain</c>.
 /// </summary>
 public static class CustomerApplicationLayer;

@@ -12,6 +12,12 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../Commerce.BuildingBlocks/Commerce.BuildingBlocks.csproj" />
+    <ProjectReference Include="../Commerce.BuildingBlocks.Core/Commerce.BuildingBlocks.Core.csproj" />
+    <ProjectReference Include="../Commerce.BuildingBlocks.Web/Commerce.BuildingBlocks.Web.csproj" />
+    <ProjectReference Include="../Commerce.BuildingBlocks.Security/Commerce.BuildingBlocks.Security.csproj" />
+    <ProjectReference Include="../Commerce.BuildingBlocks.Messaging/Commerce.BuildingBlocks.Messaging.csproj" />
+    <ProjectReference Include="../Commerce.BuildingBlocks.Caching/Commerce.BuildingBlocks.Caching.csproj" />
+    <ProjectReference Include="../Commerce.BuildingBlocks.Observability/Commerce.BuildingBlocks.Observability.csproj" />
+    <ProjectReference Include="../Commerce.BuildingBlocks.Grpc/Commerce.BuildingBlocks.Grpc.csproj" />
   </ItemGroup>
 </Project>

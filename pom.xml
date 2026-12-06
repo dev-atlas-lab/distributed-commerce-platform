@@ -24,6 +24,7 @@
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <springdoc.version>2.8.5</springdoc.version>
+        <grpc.version>1.68.1</grpc.version>
     </properties>
 
     <modules>
@@ -39,8 +40,43 @@
         <dependencies>
             <dependency>
                 <groupId>com.devatlas.commerce</groupId>
-                <artifactId>commerce-building-blocks</artifactId>
+                <artifactId>commerce-common-core</artifactId>
                 <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.devatlas.commerce</groupId>
+                <artifactId>commerce-common-web</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.devatlas.commerce</groupId>
+                <artifactId>commerce-common-security</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.devatlas.commerce</groupId>
+                <artifactId>commerce-common-messaging</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.devatlas.commerce</groupId>
+                <artifactId>commerce-common-caching</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.devatlas.commerce</groupId>
+                <artifactId>commerce-common-observability</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.devatlas.commerce</groupId>
+                <artifactId>commerce-common-grpc</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.grpc</groupId>
+                <artifactId>grpc-api</artifactId>
+                <version>${grpc.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.springdoc</groupId>
