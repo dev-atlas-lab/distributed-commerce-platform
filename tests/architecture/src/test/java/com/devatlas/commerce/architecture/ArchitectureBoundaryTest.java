@@ -20,6 +20,7 @@ class ArchitectureBoundaryTest {
     @Test
     void shouldMaintainExpectedMonorepoBoundedContextLayout() {
         List<String> requiredDirectories = List.of(
+                "contracts/proto",
                 "src/gateways/api-gateway",
                 "src/services/catalog",
                 "src/services/inventory",
@@ -29,8 +30,20 @@ class ArchitectureBoundaryTest {
                 "src/services/promotion",
                 "src/services/notification",
                 "src/workers/ai-worker",
-                "src/building-blocks/java",
-                "src/building-blocks/dotnet",
+                "src/building-blocks/java/commerce-common-core",
+                "src/building-blocks/java/commerce-common-web",
+                "src/building-blocks/java/commerce-common-security",
+                "src/building-blocks/java/commerce-common-messaging",
+                "src/building-blocks/java/commerce-common-caching",
+                "src/building-blocks/java/commerce-common-observability",
+                "src/building-blocks/java/commerce-common-grpc",
+                "src/building-blocks/dotnet/Commerce.BuildingBlocks.Core",
+                "src/building-blocks/dotnet/Commerce.BuildingBlocks.Web",
+                "src/building-blocks/dotnet/Commerce.BuildingBlocks.Security",
+                "src/building-blocks/dotnet/Commerce.BuildingBlocks.Messaging",
+                "src/building-blocks/dotnet/Commerce.BuildingBlocks.Caching",
+                "src/building-blocks/dotnet/Commerce.BuildingBlocks.Observability",
+                "src/building-blocks/dotnet/Commerce.BuildingBlocks.Grpc",
                 "src/building-blocks/python",
                 "docs/architecture",
                 "docs/requirements",
@@ -49,9 +62,16 @@ class ArchitectureBoundaryTest {
         List<String> javaServices = List.of("catalog", "inventory", "order", "payment");
         for (String svc : javaServices) {
             Path basePkg = REPO_ROOT.resolve("src/services/" + svc + "/src/main/java/com/devatlas/commerce/" + svc);
-            for (String layer : List.of("api", "application", "domain", "infrastructure")) {
+            for (String layer : List.of(
+                    "api",
+                    "application",
+                    "application/commands",
+                    "application/queries",
+                    "application/ports",
+                    "domain",
+                    "infrastructure")) {
                 assertThat(Files.isDirectory(basePkg.resolve(layer)))
-                        .as("Java service '%s' must contain '%s' conceptual package", svc, layer)
+                        .as("Java service '%s' must contain '%s' Clean Architecture + CQRS package", svc, layer)
                         .isTrue();
             }
         }
@@ -63,17 +83,31 @@ class ArchitectureBoundaryTest {
         );
         for (List<String> svc : dotnetServices) {
             Path baseDir = REPO_ROOT.resolve("src/services/" + svc.get(0) + "/" + svc.get(1));
-            for (String layer : List.of("Api", "Application", "Domain", "Infrastructure")) {
+            for (String layer : List.of(
+                    "Api",
+                    "Application",
+                    "Application/Commands",
+                    "Application/Queries",
+                    "Application/Ports",
+                    "Domain",
+                    "Infrastructure")) {
                 assertThat(Files.isDirectory(baseDir.resolve(layer)))
-                        .as(".NET service '%s' must contain '%s' conceptual folder", svc.get(0), layer)
+                        .as(".NET service '%s' must contain '%s' Clean Architecture + CQRS folder", svc.get(0), layer)
                         .isTrue();
             }
         }
 
         Path pythonWorkerBase = REPO_ROOT.resolve("src/workers/ai-worker/src/ai_worker");
-        for (String layer : List.of("api", "application", "domain", "infrastructure")) {
+        for (String layer : List.of(
+                "api",
+                "application",
+                "application/commands",
+                "application/queries",
+                "application/ports",
+                "domain",
+                "infrastructure")) {
             assertThat(Files.isDirectory(pythonWorkerBase.resolve(layer)))
-                    .as("Python ai-worker must contain '%s' conceptual subpackage", layer)
+                    .as("Python ai-worker must contain '%s' Clean Architecture + CQRS subpackage", layer)
                     .isTrue();
         }
     }
@@ -130,6 +164,81 @@ class ArchitectureBoundaryTest {
         );
         Path pyDomainDir = REPO_ROOT.resolve("src/workers/ai-worker/src/ai_worker/domain");
         assertNoForbiddenImports(pyDomainDir, ".py", forbiddenPythonTokens);
+    }
+
+    @Test
+    void applicationAndCqrsDependencyDirectionMustBeRespected() throws IOException {
+        for (String svc : List.of("catalog", "inventory", "order", "payment")) {
+            Path appDir = REPO_ROOT.resolve(
+                    "src/services/" + svc + "/src/main/java/com/devatlas/commerce/" + svc + "/application");
+            assertNoForbiddenImports(appDir, ".java", List.of(".api.", ".infrastructure."));
+
+            Path queriesDir = appDir.resolve("queries");
+            assertNoForbiddenImports(queriesDir, ".java", List.of(".application.commands."));
+        }
+
+        for (List<String> svc : List.of(
+                List.of("customer", "Commerce.Customer.Api"),
+                List.of("promotion", "Commerce.Promotion.Api"),
+                List.of("notification", "Commerce.Notification.Api"))) {
+            Path appDir = REPO_ROOT.resolve("src/services/" + svc.get(0) + "/" + svc.get(1) + "/Application");
+            assertNoForbiddenImports(appDir, ".cs", List.of(".Api;", ".Infrastructure;"));
+
+            Path queriesDir = appDir.resolve("Queries");
+            assertNoForbiddenImports(queriesDir, ".cs", List.of(".Application.Commands;", ".Application.Commands."));
+        }
+
+        Path pyAppDir = REPO_ROOT.resolve("src/workers/ai-worker/src/ai_worker/application");
+        assertNoForbiddenImports(pyAppDir, ".py", List.of("ai_worker.api", "ai_worker.infrastructure"));
+        assertNoForbiddenImports(pyAppDir.resolve("queries"), ".py", List.of("ai_worker.application.commands"));
+    }
+
+    @Test
+    void coreBuildingBlocksMustRemainFrameworkFree() throws IOException {
+        Path javaCoreDir = REPO_ROOT.resolve("src/building-blocks/java/commerce-common-core/src/main/java");
+        assertNoForbiddenImports(
+                javaCoreDir,
+                ".java",
+                List.of(
+                        "import org.springframework.",
+                        "import jakarta.persistence.",
+                        "import jakarta.servlet.",
+                        "import org.apache.kafka.",
+                        "import io.grpc.",
+                        "import redis."));
+
+        Path dotnetCoreDir = REPO_ROOT.resolve("src/building-blocks/dotnet/Commerce.BuildingBlocks.Core");
+        assertNoForbiddenImports(
+                dotnetCoreDir,
+                ".cs",
+                List.of(
+                        "using Microsoft.AspNetCore",
+                        "using Microsoft.EntityFrameworkCore",
+                        "using Npgsql",
+                        "using StackExchange.Redis",
+                        "using Confluent.Kafka",
+                        "using Grpc."));
+    }
+
+    @Test
+    void pythonBuildingBlocksMustNotAccessKafkaRedisOrCrossServiceDbs() throws IOException {
+        Path pythonCommonDir = REPO_ROOT.resolve("src/building-blocks/python/src");
+        assertNoForbiddenImports(
+                pythonCommonDir,
+                ".py",
+                List.of(
+                        "import kafka",
+                        "from kafka",
+                        "import confluent_kafka",
+                        "from confluent_kafka",
+                        "import aiokafka",
+                        "from aiokafka",
+                        "import redis",
+                        "from redis",
+                        "import psycopg",
+                        "from psycopg",
+                        "import asyncpg",
+                        "from asyncpg"));
     }
 
     private void assertNoForbiddenImports(Path dir, String extension, List<String> forbiddenTokens)

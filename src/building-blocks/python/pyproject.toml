@@ -5,12 +5,18 @@ build-backend = "hatchling.build"
 [project]
 name = "commerce-common"
 version = "0.1.0"
-description = "Shared Python 3.12+ cross-cutting building blocks for Distributed Commerce Platform"
+description = "Shared Python 3.12+ cross-cutting building blocks for Distributed Commerce Platform (Zero-Privilege AI Boundary)"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115.0",
     "pydantic>=2.10.0",
 ]
+
+[project.optional-dependencies]
+security = ["pyjwt[crypto]>=2.10.0"]
+http-client = ["httpx>=0.28.0"]
+observability = ["opentelemetry-api>=1.29.0"]
+grpc = ["grpcio>=1.68.0"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/commerce_common"]

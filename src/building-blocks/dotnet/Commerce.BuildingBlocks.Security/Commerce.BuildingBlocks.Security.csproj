@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../Commerce.BuildingBlocks.Core/Commerce.BuildingBlocks.Core.csproj" />
+  </ItemGroup>
+</Project>

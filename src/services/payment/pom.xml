@@ -19,7 +19,19 @@
     <dependencies>
         <dependency>
             <groupId>com.devatlas.commerce</groupId>
-            <artifactId>commerce-building-blocks</artifactId>
+            <artifactId>commerce-common-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.devatlas.commerce</groupId>
+            <artifactId>commerce-common-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.devatlas.commerce</groupId>
+            <artifactId>commerce-common-messaging</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.devatlas.commerce</groupId>
+            <artifactId>commerce-common-observability</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

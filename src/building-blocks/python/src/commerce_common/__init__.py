@@ -12,6 +12,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 
+from .cqrs import CommandHandler, QueryHandler
 from .error_codes import ErrorCode
 from .exceptions import (
     ConflictException,
@@ -20,12 +21,32 @@ from .exceptions import (
     NotFoundException,
     ValidationException,
 )
+from .grpc_support import (
+    DEFAULT_GRPC_DEADLINE_SECONDS,
+    GRPC_AUTHORIZATION_KEY,
+    GRPC_CORRELATION_ID_KEY,
+    GRPC_ERROR_CODE_KEY,
+    GrpcStatusName,
+    map_exception_to_grpc_status,
+)
+from .http_client import InternalHttpClientConfig, build_propagated_headers
+from .observability import (
+    FORBIDDEN_AUTH_BAGGAGE_KEYS,
+    ObservabilityConfig,
+    is_allowed_baggage_key,
+)
 from .pagination import (
     CursorRequest,
     CursorResult,
     PagedResult,
     PageRequest,
     SortDirection,
+)
+from .security import (
+    DEFAULT_EXPECTED_AUDIENCE,
+    AuthenticatedCaller,
+    OidcSecurityConfig,
+    normalize_jwt_claims,
 )
 
 logger = logging.getLogger(__name__)
@@ -190,19 +211,36 @@ def register_problem_details_handlers(app: FastAPI, service_name: str) -> None:
 
 
 __all__ = [
+    "AuthenticatedCaller",
     "CORRELATION_ID_HEADER",
+    "CommandHandler",
     "ConflictException",
     "CorrelationIdMiddleware",
     "CursorRequest",
     "CursorResult",
+    "DEFAULT_EXPECTED_AUDIENCE",
+    "DEFAULT_GRPC_DEADLINE_SECONDS",
     "DomainException",
     "ErrorCode",
+    "FORBIDDEN_AUTH_BAGGAGE_KEYS",
+    "GRPC_AUTHORIZATION_KEY",
+    "GRPC_CORRELATION_ID_KEY",
+    "GRPC_ERROR_CODE_KEY",
+    "GrpcStatusName",
     "InfrastructureException",
+    "InternalHttpClientConfig",
     "NotFoundException",
+    "ObservabilityConfig",
+    "OidcSecurityConfig",
     "PageRequest",
     "PagedResult",
+    "QueryHandler",
     "SortDirection",
     "ValidationException",
+    "build_propagated_headers",
+    "is_allowed_baggage_key",
+    "map_exception_to_grpc_status",
+    "normalize_jwt_claims",
     "register_problem_details_handlers",
     "verify_fault_injection_guard",
 ]

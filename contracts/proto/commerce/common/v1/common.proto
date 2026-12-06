@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package commerce.common.v1;
+
+option java_multiple_files = true;
+option java_package = "com.devatlas.commerce.contracts.common.v1";
+option csharp_namespace = "Commerce.Contracts.Common.V1";
+
+// Monetary amount represented in smallest currency unit (e.g., cents) to avoid floating-point drift.
+message Money {
+  int64 minor_units = 1;
+  string currency_code = 2;
+}
+
+// Structured error metadata aligned with docs/error-contracts/error-codes.json (ADR-0012 / ADR-0013).
+message ErrorDetail {
+  string error_code = 1;
+  string message = 2;
+  string correlation_id = 3;
+}

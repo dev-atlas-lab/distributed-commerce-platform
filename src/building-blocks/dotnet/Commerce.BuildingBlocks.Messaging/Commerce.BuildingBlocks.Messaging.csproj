@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Commerce.BuildingBlocks.Core/Commerce.BuildingBlocks.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -9,7 +9,7 @@
 Why does this task matter to the customer, merchant, or business domain?
 
 ## 2. Technical Context
-Which Bounded Context, service, database, and ADRs govern this task?
+Which Service / Module, database, and ADRs govern this task?
 
 ## 3. Objective
 Single clear statement of what this task achieves.
